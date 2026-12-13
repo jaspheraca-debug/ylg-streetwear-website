@@ -156,7 +156,7 @@ body { overflow-x:hidden; }
 
 /* PRODUCT PHOTO EDITING */
 .product-visual.has-product-image{position:relative;overflow:hidden;background:#171717}
-.product-visual .product-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block}
+.product-visual .product-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;padding:8%;display:block}
 .product-visual.has-product-image:before{display:none}
 .product-tag{z-index:1}
 .photo-editor-cell{display:grid;gap:6px;min-width:190px}
