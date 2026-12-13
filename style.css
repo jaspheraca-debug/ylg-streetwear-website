@@ -156,7 +156,7 @@ body { overflow-x:hidden; }
 
 /* PRODUCT PHOTO EDITING */
 .product-visual.has-product-image{position:relative;overflow:hidden;background:#171717}
-.product-visual .product-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;padding:8%;display:block}
+.product-visual .product-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block}
 .product-visual.has-product-image:before{display:none}
 .product-tag{z-index:1}
 .photo-editor-cell{display:grid;gap:6px;min-width:190px}
@@ -165,3 +165,11 @@ body { overflow-x:hidden; }
 .product-entry{grid-template-columns:2fr 1fr 1fr 1fr 1.5fr auto}
 @media(max-width:900px){.product-entry{grid-template-columns:repeat(2,minmax(0,1fr))}.product-entry .btn{grid-column:span 2}}
 @media(max-width:520px){.product-entry{grid-template-columns:1fr}.product-entry .btn{grid-column:auto}}
+
+/* Shared Supabase product-photo uploader */
+.photo-file-input{display:block;max-width:190px;width:100%;color:#bbb;font-size:10px;padding:6px 0}
+.dashboard-product-thumb{display:block;width:58px;height:58px;object-fit:contain;background:#202020;border:1px solid #444;padding:3px}
+.product-photo-field{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px}.file-field-label{display:block;color:#aaa;font-size:9px;letter-spacing:1px;align-self:flex-start}
+.photo-editor-cell{min-width:190px;gap:8px}
+.photo-editor-cell .table-action{justify-self:start}
+@media(max-width:520px){.photo-file-input{max-width:100%}.dashboard-product-thumb{width:50px;height:50px}}
