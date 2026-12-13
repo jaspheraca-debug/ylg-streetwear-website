@@ -8,16 +8,17 @@ const PRODUCTS = [
 ];
 const getProducts = () => JSON.parse(localStorage.getItem("ylg_products") || "null") || PRODUCTS;
 const money = n => "₱" + Number(n).toLocaleString("en-PH",{minimumFractionDigits:2,maximumFractionDigits:2});
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[ch]));
 const getCart = () => JSON.parse(localStorage.getItem("yb_cart") || "[]");
 const saveCart = cart => {localStorage.setItem("yb_cart",JSON.stringify(cart));updateCartUI();};
 function updateCartUI(){
  const cart=getCart(), count=cart.reduce((s,x)=>s+x.qty,0);
  document.querySelectorAll(".cart-count").forEach(el=>el.textContent=count);
  const list=document.getElementById("cart-items"), total=document.getElementById("cart-total");
- if(list){list.innerHTML=cart.length?cart.map(item=>`<div class="cart-row"><span>${item.name} × ${item.qty}</span><strong>${money(item.price*item.qty)}</strong><button data-remove="${item.id}" aria-label="Remove ${item.name}">×</button></div>`).join(""):'<p class="muted tiny">Your bag is empty.</p>';}
+ if(list){list.innerHTML=cart.length?cart.map(item=>`<div class="cart-row"><span>${escapeHTML(item.name)} × ${item.qty}</span><strong>${money(item.price*item.qty)}</strong><button data-remove="${item.id}" aria-label="Remove ${escapeHTML(item.name)}">×</button></div>`).join(""):'<p class="muted tiny">Your bag is empty.</p>';}
  if(total)total.textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0));
 }
-function productCard(p){return `<article class="product-card"><div class="product-visual ${p.type} ${p.tone}">${p.tag?`<span class="product-tag">${p.tag}</span>`:""}</div><div class="product-info"><div><h3>${p.name}</h3><p>${p.desc}</p></div><span class="product-price">${money(p.price)}</span></div><button class="add-btn" data-add="${p.id}">ADD TO BAG ＋</button></article>`;}
+function productCard(p){return `<article class="product-card"><div class="product-visual ${escapeHTML(p.type)} ${escapeHTML(p.tone)} ${p.imageUrl?"has-product-image":""}">${p.imageUrl?`<img class="product-photo" src="${escapeHTML(p.imageUrl)}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.style.display='none'">`:""}${p.tag?`<span class="product-tag">${escapeHTML(p.tag)}</span>`:""}</div><div class="product-info"><div><h3>${escapeHTML(p.name)}</h3><p>${escapeHTML(p.desc)}</p></div><span class="product-price">${money(p.price)}</span></div><button class="add-btn" data-add="${Number(p.id)}" ${Number(p.stock ?? 99) < 1 ? "disabled" : ""}>${Number(p.stock ?? 99) < 1 ? "SOLD OUT" : "ADD TO BAG ＋"}</button></article>`;}
 function renderProducts(){
  const featured=document.getElementById("featured-products");if(featured)featured.innerHTML=getProducts().slice(0,3).map(productCard).join("");
  const grid=document.getElementById("all-products");if(!grid)return;
